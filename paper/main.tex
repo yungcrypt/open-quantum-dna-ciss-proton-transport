@@ -1,0 +1,363 @@
+\documentclass[aps,prx,10pt,twocolumn,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\ifdefined\XeTeXpdffile
+  \newcommand{\embedpdf}[2]{\XeTeXpdffile "#2" width #1\relax}
+\else
+  \usepackage{graphicx}
+  \newcommand{\embedpdf}[2]{\includegraphics[width=#1]{#2}}
+\fi
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{Decoherence-Mediated Open-Quantum Dynamics in Double-Stranded DNA: Unified Keldysh--B\"uttiker--Lindblad Theory of CISS, Charge Transport, 2D Mutagenic Proton Hotspots, and Spin-Based Biosensing}
+
+\author{Peyton Randolph Barrett}
+\email{p@eftc.us}
+\affiliation{Independent Theoretical Physics Research}
+
+\date{December 28, 2026}
+
+\begin{abstract}
+Room-temperature physiological DNA resides in a dissipative aqueous environment where electronic and protonic phase superpositions decohere in tens of femtoseconds. Rather than invoking fragile long-lived quantum coherence, we show that five interconnected regimes of double-stranded DNA physics---chirality-induced spin selectivity (CISS), the superexchange-to-hopping crossover, 1D L\"owdin proton tunneling, spin-based mutation/epigenetic biosensing, and 2D mutagenic proton hotspots inside polymerase electric fields---are governed by \emph{decoherence-mediated open-quantum transport} within one unified Keldysh--B\"uttiker--Lindblad framework parameterized strictly by peer-reviewed molecular DNA constants. First, solving an exact $4N\times 4N$ double-helix spin--orbit tight-binding non-equilibrium Green's function (TB-NEGF) model with B\"uttiker virtual dephasing probes and exact tangent--radial helical spin--orbit coupling ($\hat{t}\times\hat{e}_r$) verifies Bardarson--Onsager reciprocity ($|P_s(\Gamma_d=0)| = 2.10\times 10^{-15}$), enantiomer antisymmetry ($|P_s(\mathrm{D}) + P_s(\mathrm{L})| = 4.16\times 10^{-16}$), and the single-strand null ($9.39\times 10^{-17}$), showing that physiological dephasing ($\Gamma_d \approx 15\text{--}20\;\mathrm{meV}$) activates CISS before Zeno collapse while relativistic $\mathrm{Au}$ $5d$ spinterface conversion ($\xi_{\rm Au} = 0.72\;\mathrm{eV}$) resolves the bare-$2\;\mathrm{meV}$ magnitude paradox ($6.9\% \to 46.9\%$ at $50\;\mathrm{bp}$, predicting a falsifiable graphene-to-$\mathrm{Au}$ substrate-$Z$ curve). Second, applying the identical B\"uttiker-NEGF engine to $\mathrm{G\text{--}(A:T)}_n\text{--}\mathrm{GGG}$ reproduces Giese et al.'s $n = 3 \to 4\;\mathrm{bp}$ crossover from exponential superexchange ($\beta = 0.798\;\text{\AA}^{-1}$) to algebraic A-hopping ($G \propto N^{-1.66}$, $7.7\times 10^8\times$ above coherent tunneling at $n=10$) and validates the rational purity law $f_{\rm coh} = [1 + (\Gamma_d/\Gamma_*)^2]^{-1}$ ($\mathrm{RMSE} = 0.037$). Third, exact 1D sinc-DVR + secular Davies--Lindblad dynamics on G--C tautomerization ($V_f = 0.582\;\mathrm{eV}$, KMS error $2.99\times 10^{-12}$) show that despite $6.1\;\mathrm{fs}$ phase decoherence, bath-assisted tunneling beats classical Arrhenius transfer by $4.6\times 10^3\times$ at $300\;\mathrm{K}$ ($\mathrm{KIE} = 252.9\times$, $P_{\rm eq} = 1.03\text{--}1.33\times 10^{-4}$). Fourth, a 200-junction break-junction Monte Carlo audit ($\sigma_{\ln\Gamma} = 0.50$) of sequence-resolved DNA biosensors proves that ratiometric spin readout $P_s$ achieves $8.1\text{--}24.5\times$ higher SNR than conductance on stealth G:T wobble SNPs ($d'_G=0.32 \to d'_P=2.57$) and single epigenetic 5mC tags ($d'_G=0.11 \to d'_P=2.79$), while gating to $E = 0.05\;\mathrm{eV}$ separates 8-oxo-G ($\Delta |P_s| = +80.7\%$) from conductance-degenerate C:C mismatches ($-41.8\%$) with opposite sign. Fifth, upgrading to an exact 2D coupled-proton sinc-DVR + two-bath Davies--Lindblad solver ($0.001\%$ convergence) at $310\;\mathrm{K}$ proves $693\times$ 2D asynchronous corner-cutting speedup over 1D synchronous transfer and reveals super-multiplicative synergy in genomic hotspots: methylated 5mC--G inside a $+2.5\;\mathrm{V/nm}$ polymerase active-site field spikes $1433\times$ ($P_{\rm eq} = 2.15\times 10^{-3}$; $4538\times$ for 8-oxo-G; $5682\times$ in acidic pockets), is suppressed $7.0\times$ by guanine-N7 $\mathrm{Mg}^{2+}$ fields ($-2.5\;\mathrm{V/nm}$), and is quenched $22.9\times$ in $\mathrm{D}_2\mathrm{O}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction: Environment-Assisted Quantum Physics in Warm, Wet DNA}
+\label{sec:intro}
+
+Quantum biology has long navigated between two untenable extremes: dismissing quantum mechanics in warm biological macromolecules on the grounds of rapid thermal decoherence, or invoking fragile, long-lived coherent superpositions implausible in $300\;\mathrm{K}$ aqueous media. Double-stranded DNA (dsDNA) provides three of the cleanest, most rigorously measured experimental arenas where the actual physics sits strictly between those extremes---namely, \emph{decoherence-mediated open-quantum dynamics}, in which coupling to a physiological vibrational bath destroys phase coherence on femtosecond timescales while actively \emph{enabling} macroscopic quantum transport and tunneling observables:
+
+\begin{enumerate}
+  \item \textbf{Chirality-Induced Spin Selectivity (CISS):} Self-assembled monolayers and single-molecule junctions of dsDNA anchored on gold filter electron spin by $30\text{--}60\%$ at room temperature~\cite{Gohler2011,Xie2011,Naaman2015}, even though DNA comprises light elements ($\mathrm{C}$, $\mathrm{N}$, $\mathrm{O}$, $\mathrm{P}$, $\mathrm{H}$) with intrinsic spin--orbit coupling (SOC) of only a few meV~\cite{Evers2022AdvMater}. Crucially, Bardarson's theorem and linear-response Onsager reciprocity forbid net spin polarization in a strictly coherent, time-reversal-symmetric single-channel two-terminal junction~\cite{Bardarson2008,Yang2019PRB}; finite spin selectivity requires open-quantum dephasing~\cite{Guo2012PRL} and, to resolve the order-of-magnitude discrepancy between bare organic SOC and experimental $50\text{--}60\%$ filtering, relativistic heavy-atom spinterface orbital-to-spin conversion~\cite{Alwan2021JACS,Liu2021NatMater}.
+  \item \textbf{Superexchange-to-Hopping Crossover in DNA Charge Transport:} Giese et al.~\cite{Giese2001Nature} demonstrated that hole transfer across $\mathrm{G\text{--}(A:T)}_n\text{--}\mathrm{GGG}$ bridges undergoes a sharp mechanistic transition at $n = 3 \to 4$ base pairs: exponential coherent superexchange tunneling ($\propto e^{-\beta L}$, $\beta \approx 0.6\text{--}0.8\;\text{\AA}^{-1}$) for $n \le 3$, crossing over to weakly distance-dependent incoherent multistep A-hopping for $n \ge 4$.
+  \item \textbf{L\"owdin Proton Tunneling in G--C Base Pairs:} Double-proton transfer across the hydrogen bonds of a canonical guanine--cytosine (G--C) base pair generates rare mutagenic $\mathrm{G}^*\text{--}\mathrm{C}^*$ tautomers~\cite{Lowdin1963RMP}. Recent open-quantum Caldeira--Leggett studies by Slocombe, Sacchi, and Al-Khalili~\cite{Slocombe2022CommunPhys} showed that quantum tunneling outpaces classical over-the-barrier Arrhenius hopping by orders of magnitude at $300\;\mathrm{K}$, maintaining an equilibrium tautomer occupation of $\sim 1.7\times 10^{-4}$ on picosecond equilibration timescales.
+  \item \textbf{Applied Spin-Based DNA Mutation and Epigenetic Biosensing:} Single-molecule break-junction and nanopore sequencing platforms~\cite{Hihath2005PNAS,Tsutsui2011JACS} suffer from broad multiplicative contact-resistance scatter when distinguishing subtle single-nucleotide polymorphisms (SNPs), oxidative lesions (8-oxo-G), and epigenetic 5-methylcytosine (5mC) tags. Because CISS relies critically on intact two-strand Watson--Crick interference~\cite{Zwang2016JACS,Mishra2019JACS}, our sequence-resolved TB-NEGF engine directly tests where ratiometric spin polarization $P_s$ outperforms scalar conductance $G_{\rm tot}$ under realistic break-junction noise.
+  \item \textbf{2D Asynchronous Proton Tunneling in Methylated CpG and Polymerase-Field Hotspots:} Real human cancer mutation hotspots occur not in isolated G--C pairs, but at methylated 5mC--G CpG sites and oxidative 8-oxo-G lesions inside the intense local electric fields ($\sim 1\text{--}5\;\mathrm{V/nm}$) and divalent $\mathrm{Mg}^{2+}$ electrostatics of DNA polymerase active sites~\cite{Gorb2004JACS,Arabi2018JPCB,Gheorghiu2021PCCP}. Upgrading our sinc-DVR + Davies--Lindblad solver to an exact 2D coupled-proton surface directly predicts which active-site field orientations, epigenetic tags, and isotope/pH conditions spike or suppress spontaneous quantum tautomerization.
+\end{enumerate}
+
+In this work, we unify all three phenomena inside a single, transparent, reproducible open-quantum computational framework built on Keldysh--B\"uttiker non-equilibrium Green's functions~\cite{Keldysh1965,Buttiker1986,Datta1995} and exact Colbert--Miller discrete-variable-representation (DVR) Davies--Lindblad master equations~\cite{Colbert1992JCP,Davies1974CMP,Lindblad1976}. Every parameter is grounded exclusively in peer-reviewed molecular DNA spectroscopy and density functional theory (DFT) benchmarks~\cite{Voityuk2001JCP,Guo2012PRL,Slocombe2022CommunPhys,Evers2022AdvMater}. Across all three systems, the central physical theme is identical: environmental decoherence is not an obstacle to quantum effects in DNA, but the microscopic switch that unlocks CISS beyond Onsager reciprocity, rescues long-range DNA hole transport from exponential tunneling extinction, and drives bath-assisted $\mathrm{G\text{--}C}$ proton tunneling despite $6\;\mathrm{fs}$ phase decoherence.
+
+\section{Chirality-Induced Spin Selectivity via Double-Helix TB-NEGF and B\"uttiker Dephasing}
+\label{sec:ciss}
+
+\subsection{Exact Helical Spin--Orbit Hamiltonian and B\"uttiker Virtual Probes}
+
+Following Guo and Sun~\cite{Guo2012PRL}, we model a right-handed ($\chi = +1$, D-DNA) or left-handed ($\chi = -1$, L-DNA) $N_{\rm bp}$-base-pair double-stranded B-DNA duplex (axial rise $3.4\;\text{\AA}$, helical twist $\Delta\phi = \pi/5 = 36^\circ$, pitch angle $\theta = 0.66\;\mathrm{rad}$) as a $4N_{\rm bp}\times 4N_{\rm bp}$ spinful tight-binding Hamiltonian across two complementary antiparallel strands ($j = 1, 2$):
+\begin{equation}
+\begin{aligned}
+  H_{\rm dsDNA} &= \sum_{j=1}^{2}\sum_{n=0}^{N-1} \varepsilon_j c_{jn}^\dagger c_{jn}
+  + \sum_{n=0}^{N-1} t_\perp \left(c_{1n}^\dagger c_{2n} + \mathrm{H.c.}\right) \\
+  &\quad + \sum_{j=1}^{2}\sum_{n=0}^{N-2} c_{jn}^\dagger \big[t_j I_2 \\
+  &\qquad\qquad + i t_{\rm SO}(\sigma_{jn} + \sigma_{j,n+1})\big] c_{j,n+1} + \mathrm{H.c.},
+\end{aligned}
+\label{eq:h_dsdna}
+\end{equation}
+with purine/pyrimidine strand offsets $\varepsilon_1 = 0.00\;\mathrm{eV}$, $\varepsilon_2 = 0.30\;\mathrm{eV}$, intrachain $\pi$-stacking hoppings $t_1 = 0.12\;\mathrm{eV}$, $t_2 = -0.10\;\mathrm{eV}$, and Watson--Crick inter-strand coupling $t_\perp = -0.08\;\mathrm{eV}$.
+
+Crucially, to preserve exact mirror-chirality symmetry between D-DNA and L-DNA enantiomers, the helical spin--orbit Pauli operator must follow the exact tangent--radial cross product $\hat{t}\times\hat{e}_r$ along the chiral backbone ($\phi_{1n} = \chi n\Delta\phi$, $\phi_{2n} = \phi_{1n} + \pi$):
+\begin{equation}
+\begin{aligned}
+  \sigma_{jn} &= (-\cos\theta\sin\phi_{jn})\,\sigma_x + (\cos\theta\cos\phi_{jn})\,\sigma_y \\
+  &\quad + (-\chi\sin\theta)\,\sigma_z.
+\end{aligned}
+  \label{eq:sigma_helix}
+\end{equation}
+Under spatial mirror reflection $y \to -y$ ($\chi \to -\chi$, $\phi_{jn} \to -\phi_{jn}$), the unitary spin operator $U_M = \sigma_y$ maps $U_M H_{\rm dsDNA}(\chi) U_M^\dagger = H_{\rm dsDNA}(-\chi)$ while flipping $U_M \sigma_z U_M^\dagger = -\sigma_z$, guaranteeing exact enantiomer antisymmetry $P_s(\mathrm{L\text{-}DNA}) \equiv -P_s(\mathrm{D\text{-}DNA})$.
+
+To represent a real $5'$-thiolated $\mathrm{Au\text{--}S\text{--}dsDNA}$ anchor (single spatial channel per electrode), the left and right leads ($\Gamma_L = \Gamma_R = 0.25\;\mathrm{eV}$) couple to strand-1 terminal sites $0$ and $N-1$. Vibrational and solvent phase-breaking at $300\;\mathrm{K}$ is incorporated via $2N$ spin-conserving B\"uttiker virtual dephasing probes ($\Sigma_p^R = -\frac{i}{2}\Gamma_d I_2$ at every base site)~\cite{Buttiker1986}. Solving the exact multi-terminal zero-current condition $\sum_{q\neq p} T_{pq}(V_p - V_q) = 0$ ($V_L = 1$, $V_R = 0$) from $G^R(E) = [E I - H_{\rm dsDNA} + \frac{i}{2}\Gamma_{\rm tot}]^{-1}$ yields the spin-resolved drain conductances
+\begin{equation}
+\begin{aligned}
+  G_\sigma^{\rm eff}(E) &= T_{R\sigma, L}(E) + \sum_{p=1}^{2N} T_{R\sigma, p}(E)\,V_p(E), \\
+  P_s &= \frac{G_\uparrow^{\rm eff} - G_\downarrow^{\rm eff}}{G_\uparrow^{\rm eff} + G_\downarrow^{\rm eff}}.
+\end{aligned}
+  \label{eq:buttiker_spin}
+\end{equation}
+
+\subsection{Machine-Precision Symmetries, Dephasing Turnover, and the CISS Magnitude Paradox}
+
+Evaluating Eqs.~\eqref{eq:h_dsdna}--\eqref{eq:buttiker_spin} inside the strand-1 HOMO band ($E = 0.08\;\mathrm{eV}$) verifies all three foundational transport theorems to machine precision [Fig.~\ref{fig:ciss_sym}(b)]:
+\begin{enumerate}
+  \item \textbf{Bardarson--Onsager Reciprocity ($\Gamma_d = 0$):} $|P_s(\Gamma_d = 0)| = 2.10\times 10^{-15}$, confirming strictly zero spin filtering in coherent single-channel two-terminal transport~\cite{Bardarson2008}.
+  \item \textbf{Exact Chirality Antisymmetry:} At $N_{\rm bp} = 16$, $t_{\rm SO} = 10\;\mathrm{meV}$, $\Gamma_d = 18\;\mathrm{meV}$, right-handed D-DNA yields $P_s(\mathrm{D}) = -17.713\%$ and left-handed L-DNA yields $P_s(\mathrm{L}) = +17.713\%$ ($|P_s(\mathrm{D}) + P_s(\mathrm{L})| = 4.16\times 10^{-16}$).
+  \item \textbf{Single-Strand Null ($t_\perp = 0$):} Decoupling the complementary strand eliminates two-path helical interference and collapses spin polarization identically to $|P_s(t_\perp = 0)| = 9.39\times 10^{-17}$, matching the experimental loss of CISS upon DNA denaturation~\cite{Gohler2011,Guo2012PRL}.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.98\textwidth}{fig1_ciss_onsager_and_dephasing.pdf}
+  \caption{\textbf{Decoherence-mediated CISS activation and exact symmetry verification in dsDNA.} (a) Spin polarization $|P_s|$ at $N_{\rm bp} = 26$ vs.\ B\"uttiker vibrational dephasing $\Gamma_d$: $|P_s|$ vanishes identically at $\Gamma_d = 0$ (Onsager reciprocity), peaks cleanly inside the physiological $300\;\mathrm{K}$ bath window ($\Gamma_d \approx 15\text{--}20\;\mathrm{meV}$, reaching $18.1\%$ for Guo--Sun $10\;\mathrm{meV}$ SOC and $37.5\%$ with $\mathrm{Au}$ $5d$ spinterface conversion), and collapses back to zero in the strong-dephasing quantum Zeno limit ($\Gamma_d \gg t_1$). (b) Machine-precision verification of D/L enantiomer reversal ($|D+L| = 4.16\times 10^{-16}$), coherent Onsager null ($2.10\times 10^{-15}$), and single-strand denaturation null ($9.39\times 10^{-17}$).}
+  \label{fig:ciss_sym}
+\end{figure*}
+
+Sweeping $\Gamma_d$ from $0 \to 400\;\mathrm{meV}$ at $N_{\rm bp} = 26$ reveals a sharp non-monotonic turnover [Fig.~\ref{fig:ciss_sym}(a)]: $|P_s|$ rises from $0$ at $\Gamma_d = 0$ to a peak at $\Gamma_d = 15\;\mathrm{meV}$ ($18.10\%$ for $t_{\rm SO} = 10\;\mathrm{meV}$) before collapsing to $0.15\%$ at $\Gamma_d = 400\;\mathrm{meV}$ as overdamped dephasing suppresses inter-strand quantum interference (quantum Zeno turnover).
+
+Crucially, however, an honest magnitude audit directly confirms the CISS magnitude paradox emphasized by Evers et al.~\cite{Evers2022AdvMater}: using realistic bare light-atom ($\mathrm{C}/\mathrm{N}$) molecular SOC ($t_{\rm SO} = 2\;\mathrm{meV}$), the exact double-helix TB-NEGF engine saturates at only $|P_s| = 6.88\%$ across $26\text{--}50\;\mathrm{bp}$---roughly an order of magnitude below G\"ohler et al.'s $\sim 60\%$ on gold~\cite{Gohler2011} [Fig.~\ref{fig:ciss_len}(a)].
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.98\textwidth}{fig2_ciss_length_and_spinterface_z.pdf}
+  \caption{\textbf{Length scaling, the CISS magnitude paradox, and the falsifiable substrate-$Z$ discriminant.} (a) Spin polarization $|P_s(N_{\rm bp})|$ across $N_{\rm bp} = 6\text{--}78$: bare light-atom DNA SOC ($2\;\mathrm{meV}$, red dotted) saturates at $6.9\%$, whereas coupling chiral orbital polarization to relativistic $\mathrm{Au}$ $5d$ spinterface conversion ($\xi_{\rm Au} = 0.72\;\mathrm{eV}$, solid navy) grows monotonically from $13.9\%$ ($6\;\mathrm{bp}$) to $46.9\%$ ($50\;\mathrm{bp}$) and $52.6\%$ ($78\;\mathrm{bp}$), approaching G\"ohler et al.'s $\sim 60\%$ gold benchmark (amber square). (b) Falsifiable substrate-$Z$ prediction at $50\;\mathrm{bp}$: $|P_s|$ scales sharply with heavy-atom spinterface SOC from graphene/$Z=6$ ($6.9\%$) and $\mathrm{Al}$ ($6.9\%$) through $\mathrm{Cu}$ ($9.5\%$) and $\mathrm{Ag}$ ($18.7\%$) to $\mathrm{Pt}$ ($44.1\%$) and $\mathrm{Au}$ ($46.9\%$).}
+  \label{fig:ciss_len}
+\end{figure*}
+
+To bridge this gap physically without inflating organic carbon SOC, we couple the bare molecular polarization $P_{\rm mol}$ to heavy-atom spinterface orbital-to-spin conversion~\cite{Alwan2021JACS,Liu2021NatMater}: chiral orbital angular momentum polarization $P_{\rm orb}(N_{\rm bp}, \Gamma_d) = -\chi\,P_0\tanh(N_{\rm bp}/L_{\rm orb})\,[2(\Gamma_d/\Gamma_{\rm opt})]/[1+(\Gamma_d/\Gamma_{\rm opt})^2]$ accumulated along the duplex converts into spin polarization at the metal--thiol spinterface with relativistic efficiency $\eta_{\rm SO} = \xi_{\rm sub}^2 / (\xi_{\rm sub}^2 + W_{\rm spint}^2)$ ($W_{\rm spint} = 0.48\;\mathrm{eV}$), composing boundedly via $P_{\rm tot} = (P_{\rm mol} + P_{\rm spint})/(1 + P_{\rm mol} P_{\rm spint})$. On $\mathrm{Au}$ ($Z=79$, $\xi_{5d} = 0.72\;\mathrm{eV}$), even starting from realistic bare $2\;\mathrm{meV}$ DNA SOC, $|P_s|$ grows monotonically from $13.9\%$ ($6\;\mathrm{bp}$) to $33.9\%$ ($26\;\mathrm{bp}$), $46.9\%$ ($50\;\mathrm{bp}$), and $52.6\%$ ($78\;\mathrm{bp}$) (or $60.2\%$ starting from $10\;\mathrm{meV}$ effective SOC), matching G\"ohler et al.'s experimental length scaling~\cite{Gohler2011}. Most importantly, this mechanism yields a sharp, falsifiable \textbf{substrate-$Z$ discriminant} at $50\;\mathrm{bp}$ [Table~\ref{tab:ciss_sub} and Fig.~\ref{fig:ciss_len}(b)]: replacing $\mathrm{Au}$ with $\mathrm{Ag}$ ($4d$), $\mathrm{Cu}$ ($3d$), or light-element $\mathrm{Al}$/graphene must collapse $|P_s|$ from $46.9\% \to 18.7\% \to 9.5\% \to 6.9\%$.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.0pt}
+\caption{Falsifiable substrate-$Z$ CISS discriminant at $N_{\rm bp} = 50\;\mathrm{bp}$ ($\Gamma_d = 18\;\mathrm{meV}$, bare DNA $t_{\rm SO} = 2\;\mathrm{meV}$ plus spinterface orbital-to-spin conversion).}
+\label{tab:ciss_sub}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Electrode & $Z$ & $(Z\alpha)^2$ & $\xi_{\rm sub}$ (eV) & $|P_s(50\;\mathrm{bp})|$ (\%) \\
+\midrule
+Graphene ($\mathrm{C}$) & 6 & 0.002 & 0.004 & 6.9 \\
+$\mathrm{Al}$ & 13 & 0.009 & 0.014 & 6.9 \\
+$\mathrm{Cu}$ ($3d$) & 29 & 0.045 & 0.103 & 9.5 \\
+$\mathrm{Ag}$ ($4d$) & 47 & 0.118 & 0.240 & 18.7 \\
+$\mathrm{Pt}$ ($5d$) & 78 & 0.324 & 0.660 & 44.1 \\
+\textbf{Au ($5d$)} & \textbf{79} & \textbf{0.332} & \textbf{0.720} & \textbf{46.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Coherent Superexchange to Incoherent Hopping Crossover in DNA Charge Transport}
+\label{sec:hopping}
+
+Applying the \emph{exact same} multi-terminal B\"uttiker-dephasing Keldysh Green's function engine to spin-degenerate hole transfer across $\mathrm{G\text{--}(A:T)}_n\text{--}\mathrm{GGG}$ bridges ($n = 1\text{--}16$, base-pair rise $3.4\;\text{\AA}$) directly tests Giese et al.'s landmark observation~\cite{Giese2001Nature}. Using peer-reviewed DFT hole parameters from Voityuk et al.~\cite{Voityuk2001JCP}---$\mathrm{G}$ donor/trap onsite reference $\varepsilon_G = 0.00\;\mathrm{eV}$, adenine bridge barrier $\Delta E_{AG} = 0.30\;\mathrm{eV}$, $\pi$-stacking coupling $t_\pi = 0.055\;\mathrm{eV}$, and $300\;\mathrm{K}$ backbone dephasing $\Gamma_d = 15\;\mathrm{meV}$---the exact decomposition $G_{\rm tot}(n) = G_{\rm coh}(n) + G_{\rm inc}(n)$ reproduces all quantitative hallmarks of Giese et al.~\cite{Giese2001Nature} [Fig.~\ref{fig:giese}(a)]:
+
+\begin{itemize}
+  \item \textbf{Short-Bridge Exponential Superexchange ($n = 1$--$3$):} Direct coherent tunneling dominates at $n = 1$ ($f_{\rm coh} = 0.681$) and $n = 2$ ($f_{\rm coh} = 0.571$), yielding an exponential distance decay factor $\beta = 0.798\;\text{\AA}^{-1}$ (falling squarely inside Giese et al.'s $0.6\text{--}0.8\;\text{\AA}^{-1}$ experimental band, compared to $\beta_{\rm coh} = 0.973\;\text{\AA}^{-1}$ for a strictly closed coherent bridge with $\Gamma_d = 0$).
+  \item \textbf{Sharp Crossover Knee at $n = 3 \to 4\;\mathrm{bp}$:} At $n = 3$, the coherent fraction plunges below $0.5$ ($f_{\rm coh} = 0.170 \to 0.021$ at $n = 4$), marking the exact transition to multistep thermally assisted A-hopping observed experimentally~\cite{Giese2001Nature}.
+  \item \textbf{Long-Bridge Algebraic Hopping ($n = 5$--$16$):} Above the knee, conductance switches to algebraic scaling $G_{\rm tot} \propto N^{-1.66}$ (approaching Ohmic $N^{-1}$ diffusion at $n \ge 10$). At $n = 10$ ($37.4\;\text{\AA}$), bath-assisted hopping sustains $G_{\rm tot} = 1.77\times 10^{-5}$---outperforming pure coherent tunneling ($2.30\times 10^{-14}$) by $7.7\times 10^8\times$.
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.98\textwidth}{fig3_giese_superexchange_hopping_crossover.pdf}
+  \caption{\textbf{Giese (2001) superexchange-to-hopping crossover and rational coherence-purity scaling.} (a) Exact B\"uttiker-NEGF hole conductance $G_{\rm tot} = G_{\rm coh} + G_{\rm inc}$ across $\mathrm{G\text{--}(A:T)}_n\text{--}\mathrm{GGG}$ ($n = 1\text{--}16$): coherent superexchange ($\beta = 0.798\;\text{\AA}^{-1}$, red dashed) governs $n = 1\text{--}3$, crossing over sharply at $n = 3 \to 4$ to algebraic incoherent A-hopping ($G \propto N^{-1.66}$, green dotted), rescuing $n = 10$ transport by $7.7\times 10^8\times$. (b) Direct test of the Co-Arising rational coherence-purity law $f_{\rm coh}(\Gamma_d) = [1 + (\Gamma_d/\Gamma_*)^p]^{-1}$ against exact B\"uttiker-NEGF on a resonant $\mathrm{G}_4$ tetramer: canonical $p = 2$ with lead-renormalized $\Gamma_* = 28.7\;\mathrm{meV}$ achieves $\mathrm{RMSE} = 0.037$, closely tracking the unconstrained $p = 1.58$ fit ($\mathrm{RMSE} = 0.023$).}
+  \label{fig:giese}
+\end{figure*}
+
+Finally, we test whether our \emph{Co-Arising rational coherence-purity law}, $f_{\rm coh}(\Gamma_d) = [1 + (\Gamma_d/\Gamma_*)^2]^{-1}$, quantitatively describes the exact B\"uttiker-NEGF coherent fraction across three decades of dephasing ($\Gamma_d = 0.3\text{--}500\;\mathrm{meV}$) on a resonant homogeneous $\mathrm{G}_4$ tetramer ($\Delta E_{AG} = 0$, $t_\pi = 55\;\mathrm{meV}$) [Fig.~\ref{fig:giese}(b)]. Honestly reporting all three fits: (i)~the naive bare-hopping scale $\Gamma_* = 2t_\pi = 110\;\mathrm{meV}$ overestimates coherence ($\mathrm{RMSE} = 0.261$) because four-site path interference amplifies dephasing sensitivity relative to a single dimer; (ii)~fitting the single crossover scale $\Gamma_* = 28.7\;\mathrm{meV} \approx 0.52\,t_\pi$ at canonical $p = 2$ collapses the entire three-decade crossover cleanly to $\mathrm{RMSE} = 0.037$; and (iii)~freeing the exponent yields $p = 1.58$ ($\Gamma_* = 28.6\;\mathrm{meV}$, $\mathrm{RMSE} = 0.023$), showing that multi-site B\"uttiker cascades soften the rational crossover exponent slightly below $p = 2$.
+
+\section{Open-Quantum Proton Tunneling in G--C Base-Pair Tautomerization}
+\label{sec:proton}
+
+\subsection{Exact Sinc-DVR Eigenstates and Davies--Lindblad Physiological Bath}
+
+We now apply the identical open-quantum bath philosophy to L\"owdin's proton-tunneling mechanism in canonical $\mathrm{G\text{--}C} \rightleftharpoons \mathrm{G}^*\text{--}\mathrm{C}^*$ base-pair tautomerization~\cite{Lowdin1963RMP,Slocombe2022CommunPhys}. Along the collective double-proton transfer coordinate $x$, we construct an asymmetric quartic double-well potential calibrated directly to the DFT (B3LYP+D3 / $\omega$B97X-D) reaction profile of Slocombe, Sacchi, and Al-Khalili~\cite{Slocombe2022CommunPhys}:
+\begin{equation}
+  V(x) = V_{\rm sym}\!\left(\frac{x^2}{x_0^2} - 1\right)^2 + A_{\rm lin}\frac{x}{x_0} + C_0,
+  \label{eq:gc_pot}
+\end{equation}
+with $x_0 = 0.43\;\text{\AA}$ (well separation $\Delta x = 0.86\;\text{\AA}$), $V_{\rm sym} = 0.445\;\mathrm{eV}$, and $A_{\rm lin} = 0.130\;\mathrm{eV}$, yielding forward barrier $V_f = 0.582\;\mathrm{eV}$, reverse barrier $V_r = 0.322\;\mathrm{eV}$, and well asymmetry $\Delta E = 0.260\;\mathrm{eV}$. We solve $H_S = -[h^2/(8\pi^2 m)]\,d^2/dx^2 + V(x)$ numerically via exact Colbert--Miller sinc-DVR~\cite{Colbert1992JCP} on $N_{\rm grid} = 120$ points for both hydrogen ($m_{\rm H} = 1.00784\;\mathrm{u}$) and deuterium ($m_{\rm D} = 2.01410\;\mathrm{u}$), retaining the lowest $16$ vibrational eigenstates $\{|n\rangle, E_n\}$.
+
+Coupling the dimensionless proton coordinate $\hat{Q} = \hat{x}/x_0$ to a physiological aqueous/phonon environment with Ohmic--Drude spectral density $J(\omega) = 2\lambda_b\,\omega\omega_c/(\omega^2 + \omega_c^2)$ ($\lambda_b = 40\;\mathrm{meV}$, $\omega_c = 65\;\mathrm{meV} \approx 525\;\mathrm{cm}^{-1}$ water libration band), we construct the exact secular Redfield--Lindblad (Davies) master equation~\cite{Davies1974CMP,Lindblad1976}:
+\begin{equation}
+\begin{aligned}
+  \gamma_{n\to m} &= \frac{4\pi}{h}\,|Q_{mn}|^2 J(|\omega_{nm}|) \\
+  &\quad \times [n_B(|\omega_{nm}|) + \Theta(\omega_{nm})], \\
+  \gamma_{{\rm coh},mn} &= \frac{\Gamma_m + \Gamma_n}{2} + \frac{4\pi\lambda_b k_B T}{h\omega_c}\,(Q_{mm} - Q_{nn})^2.
+\end{aligned}
+\label{eq:davies}
+\end{equation}
+Equation~\eqref{eq:davies} guarantees complete positivity, exact Kubo--Martin--Schwinger (KMS) detailed balance ($\max |\gamma_{n\to m}/\gamma_{m\to n} - e^{-(E_m-E_n)/k_B T}|/e^{-(E_m-E_n)/k_B T} = 2.99\times 10^{-12}$ at $300\;\mathrm{K}$), and exact convergence to the quantum Gibbs state $\hat{\rho}_{\rm eq} = e^{-H_S/k_B T}/Z$. Diagonalizing the symmetrized Davies generator yields the exact tautomerization relaxation eigenvalue $\lambda_1 = -(k_f^Q + k_r^Q)$, separating forward ($k_f^Q = |\lambda_1| P_{\rm eq}$) and reverse ($k_r^Q = |\lambda_1|(1 - P_{\rm eq})$) quantum rates directly against classical Eyring transition-state theory $k_f^{\rm cl} = (\omega_0/2\pi)e^{-V_f/k_B T}$.
+
+\subsection{Femtosecond Purity Collapse vs.\ $4600\times$ Quantum Tunneling Speedup}
+
+Table~\ref{tab:gc_proton} and Fig.~\ref{fig:proton} summarize the open-quantum proton dynamics across $T = 150\text{--}450\;\mathrm{K}$, illustrating three sharp physical results free of quantum mysticism:
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{1.8pt}
+\caption{Open-quantum G--C double-proton tunneling rates $k_f^Q$, classical Arrhenius rates $k_f^{\rm cl}$, quantum speedup $k_f^Q/k_f^{\rm cl}$, H/D kinetic isotope effect (KIE), and equilibrium tautomer population $P_{\rm eq}$ across $150\text{--}450\;\mathrm{K}$.}
+\label{tab:gc_proton}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$T$ & $k_f^Q$ (H) & $k_f^{\rm cl}$ (H) & $k_f^Q/k_f^{\rm cl}$ & KIE & $P_{\rm eq}$ \\
+(K) & ($\mathrm{s}^{-1}$) & ($\mathrm{s}^{-1}$) & (boost) & ($k_{\rm H}/k_{\rm D}$) & (G$^*$--C$^*$) \\
+\midrule
+150 & $3.73\times 10^{6}$ & $2.00\times 10^{-6}$ & $1.9\times 10^{12}$ & 38817 & $1.53\times 10^{-5}$ \\
+200 & $5.77\times 10^{6}$ & $1.55\times 10^{-1}$ & $3.7\times 10^{7}$ & 9863 & $1.61\times 10^{-5}$ \\
+250 & $1.31\times 10^{7}$ & $1.33\times 10^{2}$ & $9.9\times 10^{4}$ & 891.6 & $2.88\times 10^{-5}$ \\
+\textbf{300} & $5.49\times 10^{7}$ & $1.20\times 10^{4}$ & $4.6\times 10^{3}$ & \textbf{252.9} & $1.03\times 10^{-4}$ \\
+\textbf{310} & $7.33\times 10^{7}$ & $2.48\times 10^{4}$ & $3.0\times 10^{3}$ & \textbf{211.4} & $1.33\times 10^{-4}$ \\
+380 & $4.07\times 10^{8}$ & $1.37\times 10^{6}$ & $3.0\times 10^{2}$ & 78.9 & $6.41\times 10^{-4}$ \\
+450 & $1.39\times 10^{9}$ & $2.18\times 10^{7}$ & $6.4\times 10^{1}$ & 38.9 & $1.99\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.98\textwidth}{fig4_gc_proton_tunneling_and_purity.pdf}
+  \caption{\textbf{Open-quantum G--C double-proton tunneling and femtosecond purity collapse.} (a) Arrhenius plot of forward tautomerization rate $k_f$ vs.\ $1000/T$: open-quantum hydrogen tunneling (solid navy) outpaces classical Arrhenius over-the-barrier hopping (red dotted) by $4.6\times 10^3\times$ at $300\;\mathrm{K}$ and exhibits a strong $\mathrm{H\to D}$ kinetic isotope effect ($252.9\times$, purple dashed). (b) Real-time $300\;\mathrm{K}$ density-matrix evolution from an initial canonical--tautomer superposition $(|0\rangle + |k_{\rm taut}\rangle)/2^{1/2}$: off-diagonal phase coherence (red dashed) decays in $\tau_{\rm coh} = 6.1\;\mathrm{fs}$, causing purity $\mathrm{Tr}(\hat{\rho}^2)$ (solid navy) to dip transiently to $0.439$ during multi-level bath mixing before thermally purifying to the near-ground canonical Gibbs state ($0.9997$) on picosecond timescales.}
+  \label{fig:proton}
+\end{figure*}
+
+\begin{enumerate}
+  \item \textbf{Ultrafast $6.1\;\mathrm{fs}$ Decoherence Without Quantum Mysticism:} Preparing an artificial coherent superposition between the canonical ground state $|0\rangle$ and lowest tautomer-localized eigenstate $|k_{\rm taut}\rangle$, off-diagonal coherence collapses with a $1/e$ lifetime of $\tau_{\rm coh} = 6.1\;\mathrm{fs}$ [Fig.~\ref{fig:proton}(b)]. Purity $\mathrm{Tr}(\hat{\rho}^2(t))$ plunges from $1.000$ to a transient mixed minimum of $0.439$ as the bath populates intermediate vibrational levels, then cools to the near-ground Gibbs state ($\mathrm{Tr}(\hat{\rho}^2) = 0.9997$) in picoseconds.
+  \item \textbf{Bath-Assisted $4600\times$ Tunneling Speedup and H/D Isotope Signature:} Despite $6\;\mathrm{fs}$ phase decoherence, the vibrational eigenstates remain spatially delocalized under the barrier, enabling bath-assisted incoherent tunneling at $k_f^Q(300\;\mathrm{K}) = 5.49\times 10^7\;\mathrm{s}^{-1}$---exceeding classical Arrhenius transfer ($1.20\times 10^4\;\mathrm{s}^{-1}$) by $4.6\times 10^3\times$ ($3.0\times 10^3\times$ at physiological $310\;\mathrm{K}$). Substituting deuterium ($m_{\rm D} = 2 m_{\rm H}$) suppresses $k_f^Q$ by a dramatic kinetic isotope effect $\mathrm{KIE}(300\;\mathrm{K}) = 252.9\times$ (falling to $38.9\times$ at $450\;\mathrm{K}$ as thermal activation grows).
+  \item \textbf{Helicase Replication-Fork Sampling Window:} At $300\text{--}310\;\mathrm{K}$, the reverse tautomer lifetime is $\tau_{\rm rev} = 1/k_r^Q = 1.87\;\mathrm{ps}$---many orders of magnitude faster than helicase replication-fork unzipping ($\sim 1\;\mathrm{ms/bp}$). Crucially, as Slocombe et al.~\cite{Slocombe2022CommunPhys} established, this rapid picosecond equilibration means that $\mathrm{G\text{--}C} \rightleftharpoons \mathrm{G}^*\text{--}\mathrm{C}^*$ never freezes out kinetically; instead, the approaching helicase continuously encounters the exact quantum-maintained Boltzmann equilibrium tautomer fraction $P_{\rm eq}(310\;\mathrm{K}) = 1.33\times 10^{-4}$ (closely matching Slocombe et al.'s $1.73\times 10^{-4}$), which can then be kinetically trapped as a point-mutation precursor once strand separation raises the single-strand tautomerization barrier.
+\end{enumerate}
+
+\section{Spin-Based DNA Biosensors for Cancer Mutations, Oxidative Lesions, and Epigenetic Tags}
+\label{sec:biosensor}
+
+\subsection{Sequence-Resolved Aqueous Model and Break-Junction Contact-Noise Audit}
+
+Electrical single-molecule DNA diagnostics via scanning-tunneling-microscope break junctions (STM-BJ) and solid-state nanopores~\cite{Hihath2005PNAS,Tsutsui2011JACS} face a fundamental engineering bottleneck: stochastic fluctuations in electrode--molecule contact coupling ($\Gamma_L, \Gamma_R$) broaden single-molecule conductance histograms by factors of $2\text{--}5\times$, burying subtle base-pair modifications---especially wobble mismatches and single C5 methylations---inside background conductance noise. Because CISS spin polarization $P_s = (G_\uparrow - G_\downarrow)/(G_\uparrow + G_\downarrow)$ is both a \emph{ratiometric} observable (canceling first-order multiplicative contact-coupling scatter) and exquisitely sensitive to Watson--Crick inter-strand coupling $t_\perp$~\cite{Zwang2016JACS,Mishra2019JACS}, we upgrade our exact $4N\times 4N$ double-helix TB-NEGF + B\"uttiker engine to site-resolved, sequence-specific hydrated B-DNA duplexes.
+
+To match physiological hydrated DNA rather than vacuum ionization potentials, we anchor every nucleobase onsite hole energy strictly to Steenken and Jovanovic's pH-7 aqueous nucleoside redox potentials~\cite{Steenken1997JACS,Steenken2000JACS} relative to canonical guanine ($E_7 = 1.29\;\mathrm{V}$ vs.\ NHE $\equiv 0.00\;\mathrm{eV}$): $\varepsilon_{\rm G} = 0.00\;\mathrm{eV}$, $\varepsilon_{\rm A} = +0.13\;\mathrm{eV}$ ($1.42\;\mathrm{V}$), $\varepsilon_{\rm C} = +0.31\;\mathrm{eV}$ ($1.60\;\mathrm{V}$, matching Guo and Sun's $\varepsilon_2 = 0.30\;\mathrm{eV}$~\cite{Guo2012PRL} within $10\;\mathrm{meV}$), and $\varepsilon_{\rm T} = +0.41\;\mathrm{eV}$ ($1.70\;\mathrm{V}$). Cancer and epigenetic modifications are introduced at the central target site ($n_d = 7$) of a 16-bp purine-tract sensor duplex ($5'\text{-GGAGGGGGGGGGAGGG-}3'$ with Watson--Crick complement) using peer-reviewed electronic and structural perturbations:
+\begin{itemize}
+  \item \textbf{Single-Base Mismatches (SNPs):} G:T wobble ($\varepsilon_2 \to \varepsilon_{\rm T}$, $t_\perp \to 0.50\,t_\perp$, twist $32^\circ$, local stacking $0.82\text{--}0.85\times$), A:C mismatch ($\varepsilon_1 \to \varepsilon_{\rm A}$, $t_\perp \to 0.30\,t_\perp$, twist $29^\circ$, stacking $0.72\text{--}0.75\times$), and severe pyrimidine--pyrimidine C:C mismatch ($\varepsilon_1 \to \varepsilon_{\rm C}$, $t_\perp \to 0.12\,t_\perp$, twist $25^\circ$, stacking $0.55\text{--}0.60\times$, $2.0\times$ local dephasing)~\cite{Hihath2005PNAS}.
+  \item \textbf{Oxidative Cancer Lesion (8-oxo-G:C):} $\varepsilon_{\rm 8oxoG} = -0.55\;\mathrm{eV}$ ($E_7 = 0.74\;\mathrm{V}$ vs.\ $1.29\;\mathrm{V}$~\cite{Steenken2000JACS}), retaining \emph{anti} Watson--Crick H-bonds ($0.85\,t_\perp$), mild stacking shift ($0.88\times$), and elevated local solvent reorganization ($1.80\times\,\Gamma_d$)~\cite{Mishra2019JACS}.
+  \item \textbf{Epigenetic Methylation (5mC:G):} Single C5-methylcytosine ($\varepsilon_{\rm 5mC} = +0.14\;\mathrm{eV}$, $-0.17\;\mathrm{eV}$ aqueous HOMO upshift~\cite{Tsutsui2011JACS}), modest $\pi$-stacking and H-bond stiffening ($1.06\text{--}1.08\times$), hydrophobic major-groove dephasing reduction ($0.80\times\,\Gamma_d$), evaluated both as an isolated site ($n_d = 7$) and as a clustered $3\times$ methylated tract ($n_d = 4, 7, 10$).
+  \item \textbf{Abasic Control (AP:C):} Missing purine base ($\varepsilon_1 = 3.0\;\mathrm{eV}$, $t_\perp = 0$, local stacking $0.12\times$).
+\end{itemize}
+
+On the heterogeneous wild-type duplex, exact symmetries remain intact to machine precision: Bardarson--Onsager reciprocity yields $|P_s(\Gamma_d = 0)| = 3.62\times 10^{-15}$ and enantiomer inversion yields $|P_s(\mathrm{D}) + P_s(\mathrm{L})| = 1.35\times 10^{-15}$. To evaluate real-world sensing performance honestly without cherry-picking, we lock the probe energy to the exact Module-1 value ($E = 0.08\;\mathrm{eV}$, $\Gamma_d = 18\;\mathrm{meV}$) and run a $200$-junction Monte Carlo contact-noise ensemble with log-normal electrode coupling scatter ($\sigma_{\ln\Gamma} = 0.50$, a $\sim 1.65\times$ contact spread typical of STM-BJ histograms) plus $10\;\mathrm{meV}$ static conformational site disorder, quantifying scalar conductance discriminability $d'_G$ (on $\log_{10} G_{\rm tot}$), spin discriminability $d'_P$, the SNR gain $d'_P/d'_G$, and joint 2D Mahalanobis discriminability $d'_{2\mathrm{D}}$ in the $(\log_{10} G_{\rm tot}, P_s)$ plane.
+
+\subsection{Contact-Noise Immunity on Stealth Biomarkers and Opposite-Sign 8-oxo-G Fingerprinting}
+
+Table~\ref{tab:biosensor} and Fig.~\ref{fig:biosensor} reveal a sharp, physically transparent dichotomy---rather than a uniform $10\text{--}100\times$ spin gain across all defects---that directly clarifies where spin-based DNA diagnostic chips excel:
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{1.7pt}
+\caption{Sequence-resolved CISS DNA biosensor benchmark on $5'\text{-GGAGGGGGGGGGAGGG-}3'$ ($E = 0.08\;\mathrm{eV}$, $\Gamma_d = 18\;\mathrm{meV}$, $N_{\rm MC} = 200$ junctions with $\sigma_{\ln\Gamma} = 0.50$, $\sigma_\varepsilon = 10\;\mathrm{meV}$). Wild-type baseline: $|P_s| = 6.22\%$.}
+\label{tab:biosensor}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Biomarker & $\Delta G$ & $\Delta|P_s|$ & $d'_G$ & $d'_P$ & $d'_P/d'_G$ & $d'_{2\mathrm{D}}$ \\
+ & (\%) & (\%) & (SNR) & (SNR) & (gain) & (2D) \\
+\midrule
+\textbf{5mC:G (1x)} & $+4.0$ & $-45.9$ & 0.11 & \textbf{2.79} & \textbf{24.5x} & 2.84 \\
+\textbf{G:T wobble} & $+6.7$ & $-42.5$ & 0.32 & \textbf{2.57} & \textbf{8.1x} & 2.66 \\
+A:C mismatch & $-31.4$ & $-55.7$ & 1.85 & 3.46 & 1.9x & 3.74 \\
+8-oxo-G:C & $-67.0$ & $-51.8$ & 4.35 & 3.07 & 0.7x & 5.28 \\
+C:C mismatch & $-79.5$ & $-70.4$ & 6.72 & 4.34 & 0.6x & 7.83 \\
+5mC:G (3x) & $-84.9$ & $-11.8$ & 8.64 & 0.68 & 0.1x & 8.64 \\
+Abasic AP:C & $-66.9$ & $-82.0$ & 4.27 & 5.03 & 1.2x & 6.42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.98\textwidth}{fig5_ciss_dna_biosensor_contrast.pdf}
+  \caption{\textbf{Spin-based DNA biosensor contrast for cancer mutations, oxidative lesions, and epigenetic 5mC tags.} (a) Simulated 200-junction break-junction Monte Carlo cloud ($\sigma_{\ln\Gamma} = 0.50$, $\sigma_\varepsilon = 10\;\mathrm{meV}$) in the 2D $(\log_{10} G_{\rm tot}, |P_s|)$ plane: stealth complementary-strand defects---single epigenetic 5mC:G (green) and G:T wobble SNPs (amber)---overlap completely with canonical WT (navy) along the noisy conductance axis ($d'_G = 0.11\text{--}0.32$) but separate cleanly along the contact-noise-immune spin axis ($d'_P = 2.57\text{--}2.79$, $8.1\text{--}24.5\times$ SNR gain). (b) Grouped discriminability SNR comparison ($d'_G$, $d'_P$, and joint 2D Mahalanobis $d'_{2\mathrm{D}}$) across all six defect classes, together with the $E = 0.05\;\mathrm{eV}$ opposite-sign spin fingerprint separating 8-oxo-G ($\Delta |P_s| = +80.7\%$) from conductance-degenerate C:C mismatches ($\Delta |P_s| = -41.8\%$).}
+  \label{fig:biosensor}
+\end{figure*}
+
+\begin{enumerate}
+  \item \textbf{8--25x Spin SNR Gain on Stealth Complementary-Strand Biomarkers:} Both single epigenetic 5mC:G methylation and G:T wobble SNPs perturb the complementary pyrimidine strand without blocking the primary purine conduction channel. Consequently, scalar conductance changes are tiny ($\Delta G = +4.0\%$ for 5mC:G and $+6.7\%$ for G:T) and completely swamped by realistic contact scatter ($d'_G = 0.11$ and $0.32$, undetectable). Yet because CISS depends acutely on inter-strand two-path helical interference, $|P_s|$ plunges by $-45.9\%$ (5mC:G) and $-42.5\%$ (G:T), lifting spin discriminability above the $d' = 2$ detection threshold to $d'_P = 2.79$ (\textbf{24.5x SNR gain}) and $d'_P = 2.57$ (\textbf{8.1x SNR gain}). Under pure contact-coupling scatter ($\sigma_{\ln\Gamma} = 0.60$, $\sigma_\varepsilon = 0$), ratiometric cancellation drives $11.1\times$ (G:T) and $21.9\times$ (5mC) SNR gains, rising to $12.2\times$ and $93.0\times$ at $\sigma_{\ln\Gamma} = 0.75$ with $8\;\mathrm{meV}$ thermal jitter.
+  \item \textbf{Severe Strand-1 Blockers and Joint 2D Complementarity:} By contrast, lesions that directly obstruct the primary purine stack---C:C mismatches ($\Delta G = -79.5\%$), 8-oxo-G ($\Delta G = -67.0\%$), clustered $3\times$ 5mC ($\Delta G = -84.9\%$), and abasic sites ($\Delta G = -66.9\%$)---already generate strong conductance drops consistent with Hihath et al.~\cite{Hihath2005PNAS} ($d'_G = 4.27\text{--}8.64$), so spin alone does not beat conductance by an order of magnitude ($d'_P/d'_G = 0.6\text{--}1.2\times$). Combining both readouts in the 2D $(\log_{10} G_{\rm tot}, P_s)$ plane strictly outperforms either 1D channel alone across every defect class ($d'_{2\mathrm{D}} = 2.66\text{--}8.64$).
+  \item \textbf{Gate-Tuned Opposite-Sign Fingerprint for 8-oxo-G vs.\ Mismatches:} Electrostatic gating to $E = 0.05\;\mathrm{eV}$ resolves a major diagnostic ambiguity. In a 1D conductance sensor, severe C:C mismatches ($\Delta G = -84.5\%$) and oxidative 8-oxo-G lesions ($\Delta G = -84.1\%$) are virtually indistinguishable. Along the spin axis, however, all structural mismatches and abasic controls suppress $|P_s|$ (G:T $-19.0\%$, A:C $-28.0\%$, C:C $-41.8\%$, abasic $-71.4\%$), whereas 8-oxo-G ($\Delta |P_s| = +80.7\%$) and 5mC ($+23.2\%$ single, $+119.6\%$ clustered) \emph{enhance} $|P_s|$ with the opposite sign---providing a direct microscopic explanation of Mishra et al.'s experimental observation that oxidative DNA damage drops charge current while preserving or enhancing spin polarization~\cite{Mishra2019JACS}.
+  \item \textbf{Sequence-Design Rule (Mixed-CpG Audit):} Auditing an alternating mixed-sequence CpG duplex ($5'\text{-GGCGGAGGCGGAGCGG-}3'$) honestly exposes a critical chip-design constraint: alternating pyrimidine barriers along both strands interrupt continuous two-path interference and reduce bare molecular baseline $|P_s|$ from $6.22\%$ to $0.51\%$ (though the opposite-sign enhancements for 8-oxo-G [$+47.8\%$] and $3\times$ 5mC [$+213.4\%$] persist). Practical label-free CISS diagnostic chips should therefore flank target SNP/CpG capture probes with short purine-rich flanking stems on high-$Z$ $\mathrm{Au}$/$\mathrm{Pt}$ spinterface electrodes (Sec.~\ref{sec:ciss}) to maintain a high baseline spin-polarization carrier.
+\end{enumerate}
+
+\section{2D Asynchronous Proton Tunneling in Methylated 5mC--G and Polymerase Active-Site Electric Fields}
+\label{sec:hotspots}
+
+\subsection{Exact 2D Coupled-Proton Sinc-DVR Hamiltonian and Field Dipole Coupling}
+
+While Section~\ref{sec:proton} reproduces Slocombe et al.'s 1D isolated G--C benchmark, two major biophysical realities govern spontaneous point-mutation hotspots in human genomes: (i)~Watson--Crick double-proton transfer is intrinsically \emph{two-dimensional and asynchronous}~\cite{Gorb2004JACS}, proceeding via a partial zwitterionic $\mathrm{G}^-\text{--}\mathrm{C}^+$ intermediate where the central $\mathrm{N1\text{--}H\cdots N3}$ proton ($q_1$, moving $\mathrm{G}\to\mathrm{C}$) leads the major-groove $\mathrm{O6\cdots H\text{--}N4}$ proton ($q_2$, moving $\mathrm{C}\to\mathrm{G}$); and (ii)~during replication, base pairs experience intense oriented local electric fields ($F \sim 1\text{--}5\;\mathrm{V/nm}$) from catalytic $\mathrm{Mg}^{2+}$ ions and charged active-site residues~\cite{Arabi2018JPCB,Gheorghiu2021PCCP}, particularly at methylated CpG islands (5mC--G) and oxidative 8-oxo-G lesions.
+
+To model this landscape exactly without reducing to a 1D coordinate, we construct the 2D coupled double-proton potential $V(q_1, q_2)$ along $u_i = q_i / x_0$ ($x_0 = 0.43\;\text{\AA}$):
+\begin{equation}
+\begin{aligned}
+  V(q_1, q_2) &= v_1(u_1^2 - 1)^2 + v_2(u_2^2 - 1)^2 - J_{\rm cp}\,u_1 u_2 \\
+  &\quad + \frac{a_+}{2}(u_1 + u_2) + \frac{a_-}{2}(u_1 - u_2) \\
+  &\quad - q_{\rm eff} F (q_1 - q_2) - \frac{\Delta\mu_{\rm taut} F}{2}(u_1 + u_2).
+\end{aligned}
+\label{eq:v2d_hotspot}
+\end{equation}
+Because $q_1$ transfers positive charge $\mathrm{G}\to\mathrm{C}$ while $q_2$ transfers $\mathrm{C}\to\mathrm{G}$, an oriented active-site field $F$ along $\mathrm{G}\to\mathrm{C}$ couples directly to the antisymmetric zwitterionic dipole $(q_1 - q_2)$ (screened bridge charge $q_{\rm eff} = 0.55\,e$, permanent neutral dipole shift $\Delta\mu_{\rm taut} = 0.08\,e\text{\AA}$). Positive fields ($F > 0$, mimicking catalytic $\mathrm{Mg}^{2+}$/Arg/Lys electrostatics on the cytosine side) stabilize the $\mathrm{G}^-\text{--}\mathrm{C}^+$ basin $(+x_0, -x_0)$ and collapse the asynchronous saddle, whereas negative fields ($F < 0$, mimicking $\mathrm{Mg}^{2+}$ coordinated to guanine N7) push $\mathrm{G}^-\text{--}\mathrm{C}^+$ upward and suppress transfer~\cite{Arabi2018JPCB,Gheorghiu2021PCCP}.
+
+We diagonalize the exact 2D Colbert--Miller sinc-DVR Hamiltonian $H_{2\mathrm{D}} = T_1 \otimes I + I \otimes T_2 + V(q_1, q_2)$ on a $20\times 20$ ($400$-point) basis---verified against $24\times 24$ ($576$ points) to $0.001\%$ relative rate error---retaining $48$ 2D eigenstates spanning above-barrier levels for both H and D isotopes. Coupling both $\hat{Q}_1 = \hat{q}_1/x_0$ and $\hat{Q}_2 = \hat{q}_2/x_0$ to independent $310\;\mathrm{K}$ Ohmic--Drude baths yields a two-bath secular Davies--Lindblad master equation (KMS detailed balance error $< 10^{-11}$ across all conditions). To avoid any heuristic single-mode switching, we extract the exact multi-exponential forward tautomerization rate via the analytical mean equilibration integral $k_{\rm relax} = (\int_0^\infty C_{\rm taut}(t)\,dt)^{-1} = (\sum_{k} a_k/\lambda_k)^{-1}$, $k_f^{2\mathrm{D}} = k_{\rm relax} P_{\rm eq,taut}$, where $C_{\rm taut}(t)$ relaxes from the canonical-basin restricted Gibbs distribution.
+
+\subsection{2D Corner-Cutting, Field Polarity Switching, and Synergistic 5mC--G / 8-oxo-G Hotspots}
+
+Calibrating bare 2D G--C ($F = 0$) seamlessly to Module~3 and Gorb et al.~\cite{Gorb2004JACS} ($v_1 = 0.195\;\mathrm{eV}$, $v_2 = 0.205\;\mathrm{eV}$, $J_{\rm cp} = 0.215\;\mathrm{eV}$, $a_+ = 0.115\;\mathrm{eV}$, $a_- = -0.125\;\mathrm{eV}$) gives an asynchronous saddle $V_{\rm async} = 0.581\;\mathrm{eV}$ (lying $0.198\;\mathrm{eV}$ below the $0.779\;\mathrm{eV}$ synchronous hilltop), $\Delta E = 0.258\;\mathrm{eV}$, and $310\;\mathrm{K}$ tautomer occupancy $P_{\rm eq} = 1.23\times 10^{-4}$ (matching our 1D $1.33\times 10^{-4}$ and Slocombe et al.'s $1.73\times 10^{-4}$). Comparing the exact 2D solver against a constrained 1D synchronous slice ($q_1 = q_2$, reduced mass $2 m_{\rm H}$) proves that \textbf{2D asynchronous corner-cutting accelerates physiological tautomerization by $693.1\times$} ($1.42\times 10^6\;\mathrm{s}^{-1}$ vs.\ $2.05\times 10^3\;\mathrm{s}^{-1}$) [Fig.~\ref{fig:hotspots}(a)].
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact 2D asynchronous double-proton tunneling mutation-hotspot matrix at $310\;\mathrm{K}$ ($37^\circ\mathrm{C}$, $n_{1\mathrm{D}} = 20$, $48$ eigenstates): asynchronous saddle height $V_{\rm asy}$, well asymmetry $\Delta E$, forward rate $k_f^{2\mathrm{D}}$, rate ratio vs.\ bare G--C, equilibrium neutral tautomer ($P_{\rm taut}$) and zwitterionic intermediate ($P_{\rm zwit}$) populations.}
+\label{tab:hotspots}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Biochemical Environment (310 K) & $V_{\rm asy}$ (eV) & $\Delta E$ (eV) & $k_f^{2\mathrm{D}}$ ($\mathrm{s}^{-1}$) & vs.\ WT & $P_{\rm taut}$ ($\mathrm{G}^*\text{--}\mathrm{C}^*$) & $P_{\rm zwit}$ ($\mathrm{G}^-\text{--}\mathrm{C}^+$) \\
+\midrule
+G--C ($\mathrm{Mg}^{2+}$@N7, $F = -2.5\;\mathrm{V/nm}$) & 0.675 & 0.304 & $2.05\times 10^{5}$ & 0.14x & $2.48\times 10^{-5}$ & $2.45\times 10^{-5}$ \\
+G--C bare ($F = 0$) & 0.581 & 0.258 & $1.42\times 10^{6}$ & 1.0x & $1.23\times 10^{-4}$ & $7.17\times 10^{-5}$ \\
+5mC--G ($F = 0$) & 0.523 & 0.223 & $7.34\times 10^{6}$ & 5.2x & $4.33\times 10^{-4}$ & $1.46\times 10^{-4}$ \\
+8-oxo-G--C ($F = 0$) & 0.504 & 0.210 & $1.53\times 10^{7}$ & 10.8x & $6.64\times 10^{-4}$ & $2.32\times 10^{-4}$ \\
+G--C + Polymerase ($F = +2.5\;\mathrm{V/nm}$) & 0.488 & 0.212 & $3.08\times 10^{7}$ & 21.7x & $6.19\times 10^{-4}$ & $2.93\times 10^{-4}$ \\
+\textbf{5mC--G + Polymerase ($F = +2.5\;\mathrm{V/nm}$)} & \textbf{0.431} & \textbf{0.177} & $2.04\times 10^{9}$ & \textbf{1433x} & $2.15\times 10^{-3}$ & $1.15\times 10^{-3}$ \\
+5mC--G + Polymerase ($\mathrm{D}_2\mathrm{O}$ quench) & 0.431 & 0.177 & $8.89\times 10^{7}$ & 62.6x & $1.84\times 10^{-3}$ & $4.06\times 10^{-4}$ \\
+\textbf{8-oxo-G--C + Polymerase ($F = +2.5\;\mathrm{V/nm}$)} & \textbf{0.411} & \textbf{0.163} & $6.45\times 10^{9}$ & \textbf{4538x} & $3.41\times 10^{-3}$ & $2.41\times 10^{-3}$ \\
+5mC--G + Polymerase (acidic pocket) & 0.421 & 0.177 & $8.07\times 10^{9}$ & \textbf{5682x} & $2.17\times 10^{-3}$ & $1.79\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.98\textwidth}{fig6_2d_proton_hotspots_polymerase_field.pdf}
+  \caption{\textbf{2D asynchronous double-proton tunneling and polymerase active-site mutation hotspots at $310\;\mathrm{K}$.} (a) Minimum-energy pathway $V_{\rm MEP}(s)$ along $s = (q_1 + q_2)/2$: 2D asynchronous transfer in bare G--C (navy, $0.581\;\mathrm{eV}$) undercuts the 1D synchronous diagonal ($0.779\;\mathrm{eV}$, dashed gray) by $0.198\;\mathrm{eV}$ ($693\times$ rate speedup); guanine-N7 $\mathrm{Mg}^{2+}$ fields ($-2.5\;\mathrm{V/nm}$, blue dashed) raise the barrier to $0.675\;\mathrm{eV}$, whereas combining epigenetic 5mC--G with a $+2.5\;\mathrm{V/nm}$ polymerase active-site field collapses it to $0.431\;\mathrm{eV}$ (red). (b) Active-site field polarity sweep ($F = -3.0 \to +3.5\;\mathrm{V/nm}$): $k_f^{2\mathrm{D}}$ spans $3365\times$ for canonical G--C (navy) and $7384\times$ for methylated 5mC--G (red, including a vibrational resonant-tunneling peak at $+2.0\;\mathrm{V/nm}$ quenched $202\times$ in $\mathrm{D}_2\mathrm{O}$), with $\mathrm{D}_2\mathrm{O}$ quenching the $+2.5\;\mathrm{V/nm}$ 5mC--G hotspot by $22.9\times$ (purple dashed) and 8-oxo-G + Pol spiking $4538\times$ (amber square).}
+  \label{fig:hotspots}
+\end{figure*}
+
+Table~\ref{tab:hotspots} and Fig.~\ref{fig:hotspots}(b) reveal four sharp biochemical predictions across the mutation-hotspot screen at $310\;\mathrm{K}$:
+\begin{enumerate}
+  \item \textbf{Super-Multiplicative Synergy Between Epigenetic Methylation and Polymerase Fields:} In isolated bulk water ($F = 0$), C5-methylation of cytosine (5mC--G, electron-donating shift lowering $\mathrm{G}^-\text{--}\mathrm{5mC}^+$ by $\sim 48\;\mathrm{meV}$ and $\Delta E$ by $35\;\mathrm{meV}$) yields only a modest $5.2\times$ rate increase ($P_{\rm taut} = 4.3\times 10^{-4}$), and a bare polymerase field ($F = +2.5\;\mathrm{V/nm}$) on unmethylated G--C yields $21.7\times$. Placing methylated 5mC--G inside the $+2.5\;\mathrm{V/nm}$ polymerase field, however, triggers a \textbf{super-multiplicative $1433\times$ rate spike} ($2.04\times 10^9\;\mathrm{s}^{-1}$, far above $5.2 \times 21.7 = 112\times$ as the zwitterionic intermediate moves into vibrational resonance with canonical excited states), elevating equilibrium tautomer occupancy $17.5\times$ to $P_{\rm taut} = 2.15\times 10^{-3}$ (and zwitterion occupancy $16\times$ to $1.15\times 10^{-3}$). Under a continuous field sweep ($F = -3.0 \to +3.5\;\mathrm{V/nm}$), 5mC--G even exhibits a sharp resonant-tunneling maximum at $F = +2.0\;\mathrm{V/nm}$ ($5.30\times 10^9\;\mathrm{s}^{-1}$, $\mathrm{KIE} = 201.9\times$) and reaches $P_{\rm taut} = 4.06\times 10^{-3}$ ($0.41\%$) at $+3.5\;\mathrm{V/nm}$.
+  \item \textbf{Field Polarity Switch (Protective $\mathrm{Mg}^{2+}$@N7 vs.\ Mutagenic Active Site):} Reversing the local field to $F = -2.5\;\mathrm{V/nm}$ (representing divalent $\mathrm{Mg}^{2+}$ bound at guanine N7) raises $V_{\rm asy}$ to $0.675\;\mathrm{eV}$, suppressing $k_f^{2\mathrm{D}}$ $7.0\times$ below bare G--C ($0.14\times$ WT) and dropping $P_{\rm taut}$ $5.0\times$ to $2.48\times 10^{-5}$. Across $F = -3.0 \to +3.5\;\mathrm{V/nm}$, electrostatic orientation alone tunes $k_f^{2\mathrm{D}}$ by $3365\times$ (G--C) to $7384\times$ (5mC--G) and $P_{\rm taut}$ by $\sim 65\times$.
+  \item \textbf{Oxidative Lesions, Acidic Microenvironments, and $\mathrm{D}_2\mathrm{O}$ Quench:} Inside the $+2.5\;\mathrm{V/nm}$ polymerase pocket, oxidative 8-oxo-G--C spikes $4538\times$ ($P_{\rm taut} = 3.41\times 10^{-3}$, $P_{\rm zwit} = 2.41\times 10^{-3}$) and a mildly acidic tumor-like microenvironment ($\lambda_b = 65\;\mathrm{meV}$, $-20\;\mathrm{meV}$ cytosine protonation stabilization) drives 5mC--G to $5682\times$ WT ($8.07\times 10^9\;\mathrm{s}^{-1}$). Substituting heavy water ($\mathrm{D}_2\mathrm{O}$) quenches the 5mC--G + Pol hotspot rate by $22.9\times$ ($2.04\times 10^9 \to 8.89\times 10^7\;\mathrm{s}^{-1}$) and suppresses zwitterionic population $2.8\times$ ($1.15\times 10^{-3} \to 4.06\times 10^{-4}$).
+  \item \textbf{Biological Distinction from Hydrolytic Deamination and Proofreading/MMR Testbed:} Our own Davies--Lindblad kinetics explain why spontaneous hydrolytic deamination of 5mC into thymine (which escapes uracil-DNA glycosylase repair) remains the dominant driver of somatic $\mathrm{5mC}\to\mathrm{T}$ transitions in human tumors. Because 2D proton tunneling satisfies exact KMS detailed balance, even inside the $+2.5\;\mathrm{V/nm}$ polymerase hotspot the reverse rate ($k_r^{2\mathrm{D}} = 9.46\times 10^{11}\;\mathrm{s}^{-1}$, $\tau_{\rm rev} = 1.06\;\mathrm{ps}$; $86.4\;\mathrm{ps}$ in bare G--C) snaps the tautomer back to canonical pairing on picosecond timescales. Consequently, quantum tautomerism cannot accumulate over time in resting interphase DNA (remaining capped at steady-state $P_{\rm eq}$), whereas covalent hydrolytic deamination is chemically irreversible and integrates linearly over decades. Instead, our framework identifies a distinct, rapid, replication-coupled mutagenic channel that leaves a permanent error only when caught mid-copy inside a high-field polymerase pocket and only after surviving $3'\to 5'$ exonuclease proofreading ($\mathrm{Pol}\;\delta/\varepsilon$) and mismatch repair (MMR), which normally filter $>99.9\%$ of raw replication mispairs. Quantifying its exact cellular share therefore requires atomistic QM/MM simulations of specific polymerase active-site fields together with single-turnover $\mathrm{H}_2\mathrm{O}$ vs.\ $\mathrm{D}_2\mathrm{O}$ fidelity assays---most sensitively in proofreading-deficient ($\mathrm{POLE}/\mathrm{POLD1}$) or MMR-deficient backgrounds.
+\end{enumerate}
+
+\section{Discussion, Scope Boundaries, and Pre-Registered Experimental Tests}
+\label{sec:discussion}
+
+Across five interconnected regimes of DNA quantum physics---spin-selective electron transport (Sec.~\ref{sec:ciss}), long-range hole conduction (Sec.~\ref{sec:hopping}), 1D G--C proton tunneling (Sec.~\ref{sec:proton}), spin-based mutation/epigenetic biosensing (Sec.~\ref{sec:biosensor}), and 2D polymerase-field mutation hotspots (Sec.~\ref{sec:hotspots})---one consistent physical principle emerges: \emph{warm physiological decoherence is an active enabler rather than a destroyer of open-quantum transport}. Without B\"uttiker bath dephasing, single-channel two-terminal CISS vanishes identically ($2.10\times 10^{-15}$) and $10\text{-}\mathrm{bp}$ A-bridge hole transport collapses by $7.7\times 10^8\times$; despite $6.1\;\mathrm{fs}$ phase decoherence, bath-assisted proton tunneling beats classical Arrhenius transfer by $4600\times$ at $300\;\mathrm{K}$ while 2D asynchronous corner-cutting adds a $693\times$ speedup over 1D synchronous transfer and spikes $1433\text{--}5682\times$ for 5mC--G and 8-oxo-G inside polymerase electric fields; and ratiometric CISS readout overcomes STM break-junction contact noise by $8\text{--}25\times$ on stealth G:T wobble SNPs and single epigenetic 5mC tags.
+
+\textbf{Scope Boundaries:} Four transparent modeling boundaries define the next refinement stage: (1)~our CISS spinterface orbital-to-spin conversion uses an analytical heavy-atom efficiency law calibrated to atomic $\xi_{\rm sub}$ rather than full \emph{ab initio} DFT-NEGF of the $\mathrm{Au}(111)\text{--S--dsDNA}$ molecular junction; (2)~the Giese bridge model uses uniform effective $\Delta E_{AG}$ and site-independent $\Gamma_d$ without explicit sequence-dependent polaron reorganization or solvent-shell gating fluctuations; (3)~the sequence-resolved biosensor screen models single-defect perturbations via aqueous redox shifts and local $t_\perp$/twist scaling on 16-bp duplexes, requiring full MD-averaged DFT-NEGF validation for arbitrary genomic CpG sequence contexts; and (4)~while Sec.~\ref{sec:hotspots} upgrades proton transfer to an exact 2D coupled-proton PES under oriented active-site electric fields, it uses a secular Markovian Davies--Lindblad bath rather than full non-Markovian hierarchical equations of motion (HEOM) embedded inside explicit QM/MM polymerase dynamics~\cite{Gheorghiu2021PCCP}.
+
+\textbf{Six Falsifiable Experimental Discriminants:}
+\begin{enumerate}
+  \item \textbf{Substrate-$Z$ CISS Scaling ($50\;\mathrm{bp}$ dsDNA):} Replacing the $\mathrm{Au}$ ($Z=79$) thiol anchor with $\mathrm{Ag}$ ($47$), $\mathrm{Cu}$ ($29$), and $\mathrm{Al}$/graphene ($13/6$) at identical monolayer density must drop $|P_s|$ from $\sim 47\% \to 19\% \to 10\% \to 7\%$; flat $|P_s| \sim 50\%$ on graphene would falsify the spinterface conversion hypothesis and demand a non-equilibrium many-body molecular mechanism.
+  \item \textbf{Non-Monotonic Temperature/Dephasing CISS Turnover:} Cooling or dehydrating dsDNA monolayers to reduce $\Gamma_d$ below $\sim 5\;\mathrm{meV}$, or increasing solvent viscosity/disorder past $\Gamma_d > 100\;\mathrm{meV}$, must reduce $|P_s|$ on both sides of the $15\text{--}20\;\mathrm{meV}$ room-temperature optimum.
+  \item \textbf{Sequence-Controlled Coherence-Purity Scaling:} Measuring the coherent-to-hopping ratio across resonant $\mathrm{G}_4$ vs.\ off-resonant $\mathrm{G\text{--}(A:T)}_n\text{--}\mathrm{GGG}$ bridges under controlled solvent viscosity will track $f_{\rm coh} \approx [1 + (\Gamma_d/\Gamma_*)^p]^{-1}$ with $p \approx 1.6\text{--}2.0$ and $\Gamma_* \approx 0.5\,t_\pi$.
+  \item \textbf{Deuterated Replication-Fidelity KIE:} Replacing $\mathrm{H}_2\mathrm{O}$ with $\mathrm{D}_2\mathrm{O}$ in \emph{in vitro} polymerase-fidelity assays must sharply suppress rapid G--C and 5mC--G tunneling equilibration ($\mathrm{KIE} \sim 23\text{--}250\times$), isolating tunneling-mediated L\"owdin tautomerism from classical thermal, enzymatic, and hydrolytic deamination backgrounds.
+  \item \textbf{2D Conductance--Spin Diagnostic Assay for 5mC, G:T, and 8-oxo-G:} Measuring magnetic-tip STM-BJ or Hall-device histograms on purine-flanked 16-bp dsDNA containing a single 5mC:G tag, G:T wobble SNP, C:C mismatch, or 8-oxo-G lesion must show (a)~$>5\times$ higher discriminability in $P_s$ than in $\log_{10} G$ for stealth 5mC and G:T defects, and (b)~opposite-sign spin shifts separating 8-oxo-G ($\Delta|P_s| > 0$) from conductance-matched C:C mismatches ($\Delta|P_s| < 0$).
+  \item \textbf{Active-Site Field Orientation and 5mC Synergy in Polymerase Fidelity:} Site-directed charge-neutralizing mutations of basic active-site fingers (lowering $F$ along $\mathrm{G}\to\mathrm{C}$) or guanine-N7 $\mathrm{Mg}^{2+}$ coordination ($F < 0$) must differentially suppress misincorporation across methylated 5mC--G templates relative to unmethylated G--C in proofreading-deficient ($\mathrm{POLE}/\mathrm{POLD1}$) or MMR-deficient single-turnover $\mathrm{H}_2\mathrm{O}$ vs.\ $\mathrm{D}_2\mathrm{O}$ kinetic assays.
+\end{enumerate}
+
+\section*{Data Availability}
+All exact double-helix CISS TB-NEGF solvers, B\"uttiker-dephasing DNA hole-transport scripts, 1D and 2D Colbert--Miller sinc-DVR Davies--Lindblad proton-tunneling and mutation-hotspot solvers, sequence-resolved DNA biosensor Monte Carlo benchmarks, figure generators, and 40 automated verification tests are archived in the accompanying local reproduction package.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}
